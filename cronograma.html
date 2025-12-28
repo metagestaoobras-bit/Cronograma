@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma da Obra - META GESTÃO DE OBRAS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); overflow: hidden; }
+        header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px 20px; text-align: center; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        header p { font-size: 1.1em; opacity: 0.9; }
+        .info-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 30px; background: #f8f9fa; border-bottom: 2px solid #667eea; }
+        .info-card { background: #f0f8ff; padding: 20px; border-radius: 8px; border-left: 4px solid #ff8c00; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .info-card h3 { color: #1e3c72; font-size: 0.9em; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        .info-card p { font-size: 1.3em; font-weight: bold; color: #333; }
+        .content { padding: 30px; }
+        .section-title { font-size: 1.8em; color: #1e3c72; margin-top: 30px; margin-bottom: 20px; border-bottom: 3px solid #ff8c00; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        thead { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; }
+        th { padding: 15px; text-align: left; font-weight: 600; text-transform: uppercase; font-size: 0.85em; }
+        td { padding: 15px; border-bottom: 1px solid #e0e0e0; }
+        tbody tr:hover { background-color: #f5f5f5; }
+        .etapa { font-weight: 600; color: #333; width: 30%; }
+        .data { color: #1e3c72; font-weight: 500; }
+        .fase-1 { border-left: 5px solid #1e3c72; }
+        .fase-2 { border-left: 5px solid #ff8c00; }
+        .fase-3 { border-left: 5px solid #ffa500; }
+        .fase-4 { border-left: 5px solid #2a5298; }
+        .progress-bar { background: #e0e0e0; height: 10px; border-radius: 5px; margin: 20px 0; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #1e3c72 0%, #ff8c00 100%); border-radius: 5px; transition: width 0.3s ease; }
+        .resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; }
+        .resumo-card { background: linear-gradient(135deg, #1e3c72 0%, #ff8c00 100%); color: white; padding: 20px; border-radius: 8px; text-align: center; }
+        .resumo-card p { font-size: 1.5em; font-weight: bold; }
+        .input-realizado { width: 100px; padding: 8px; border: 2px solid #ff8c00; border-radius: 5px; font-weight: 600; text-align: center; background: #fff9f0; }
+        .status-concluido { background: #d4edda; color: #155724; padding: 5px 10px; border-radius: 5px; font-weight: 600; }
+        .status-pendente { background: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 5px; font-weight: 600; }
+        @media (max-width: 768px) { .container { margin: 0; border-radius: 0; } header h1 { font-size: 1.8em; } table { font-size: 0.9em; } th, td { padding: 10px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Cronograma da Obra</h1>
+            <p>Empreendimento Multifamiliar e Comercial | 20 Kitnets + 2 Salas Comerciais</p>
+        </header>
+
+        <div class="info-box">
+            <div class="info-card"><h3>📅 Início</h3><p>01/02/2026</p></div>
+            <div class="info-card"><h3>🏁 Término</h3><p>16/12/2026</p></div>
+            <div class="info-card"><h3>⏱️ Duração</h3><p>358 dias</p></div>
+            <div class="info-card"><h3>📊 Avanço</h3><p id="percentual-atual">0%</p></div>
+        </div>
+
+        <div class="content">
+            <!-- FASE 1 -->
+            <h2 class="section-title">📋 FASE 1: EXECUÇÃO (OBRA BRUTA)</h2>
+            <table>
+                <thead><tr><th>Etapa</th><th>Início</th><th>Fim</th><th>Realizado</th><th>Status</th></tr></thead>
+                <tbody class="fase-1">
+                    <tr><td class="etapa">Limpeza e Canteiro</td><td class="data">01/02/26</td><td class="data">02/02/26</td><td><input type="date" class="input-realizado" data-etapa="0" onchange="atualizar()"></td><td><span class="status-pendente" id="status-0">Pendente</span></td></tr>
+                    <tr><td class="etapa">Fundações</td><td class="data">03/02/26</td><td class="data">12/02/26</td><td><input type="date" class="input-realizado" data-etapa="1" onchange="atualizar()"></td><td><span class="status-pendente" id="status-1">Pendente</span></td></tr>
+                    <tr><td class="etapa">Impermeabilização</td><td class="data">13/02/26</td><td class="data">17/02/26</td><td><input type="date" class="input-realizado" data-etapa="2" onchange="atualizar()"></td><td><span class="status-pendente" id="status-2">Pendente</span></td></tr>
+                    <tr><td class="etapa">Est. Alvenaria Térreo</td><td class="data">18/02/26</td><td class="data">19/03/26</td><td><input type="date" class="input-realizado" data-etapa="3" onchange="atualizar()"></td><td><span class="status-pendente" id="status-3">Pendente</span></td></tr>
+                    <tr><td class="etapa">Laje 1º Pav.</td><td class="data">20/03/26</td><td class="data">29/03/26</td><td><input type="date" class="input-realizado" data-etapa="4" onchange="atualizar()"></td><td><span class="status-pendente" id="status-4">Pendente</span></td></tr>
+                    <tr><td class="etapa">Est. Alv. 1º Pav.</td><td class="data">30/03/26</td><td class="data">28/04/26</td><td><input type="date" class="input-realizado" data-etapa="5" onchange="atualizar()"></td><td><span class="status-pendente" id="status-5">Pendente</span></td></tr>
+                    <tr><td class="etapa">Laje 2º Pav.</td><td class="data">29/04/26</td><td class="data">08/05/26</td><td><input type="date" class="input-realizado" data-etapa="6" onchange="atualizar()"></td><td><span class="status-pendente" id="status-6">Pendente</span></td></tr>
+                    <tr><td class="etapa">Est. Alv. Terraço</td><td class="data">09/05/26</td><td class="data">18/05/26</td><td><input type="date" class="input-realizado" data-etapa="7" onchange="atualizar()"></td><td><span class="status-pendente" id="status-7">Pendente</span></td></tr>
+                    <tr><td class="etapa">Cobertura</td><td class="data">19/05/26</td><td class="data">02/06/26</td><td><input type="date" class="input-realizado" data-etapa="8" onchange="atualizar()"></td><td><span class="status-pendente" id="status-8">Pendente</span></td></tr>
+                </tbody>
+            </table>
+
+            <!-- FASE 2 -->
+            <h2 class="section-title">🔌 FASE 2: INSTALAÇÕES E REVESTIMENTOS</h2>
+            <table>
+                <thead><tr><th>Etapa</th><th>Início</th><th>Fim</th><th>Realizado</th><th>Status</th></tr></thead>
+                <tbody class="fase-2">
+                    <tr><td class="etapa">Elétrica</td><td class="data">03/06/26</td><td class="data">22/06/26</td><td><input type="date" class="input-realizado" data-etapa="9" onchange="atualizar()"></td><td><span class="status-pendente" id="status-9">Pendente</span></td></tr>
+                    <tr><td class="etapa">Hidráulica</td><td class="data">03/06/26</td><td class="data">22/06/26</td><td><input type="date" class="input-realizado" data-etapa="10" onchange="atualizar()"></td><td><span class="status-pendente" id="status-10">Pendente</span></td></tr>
+                    <tr><td class="etapa">Chapisco/Reboco</td><td class="data">03/06/26</td><td class="data">12/07/26</td><td><input type="date" class="input-realizado" data-etapa="11" onchange="atualizar()"></td><td><span class="status-pendente" id="status-11">Pendente</span></td></tr>
+                    <tr><td class="etapa">Contrapiso</td><td class="data">13/07/26</td><td class="data">27/07/26</td><td><input type="date" class="input-realizado" data-etapa="12" onchange="atualizar()"></td><td><span class="status-pendente" id="status-12">Pendente</span></td></tr>
+                    <tr><td class="etapa">Forro Gesso</td><td class="data">28/07/26</td><td class="data">16/08/26</td><td><input type="date" class="input-realizado" data-etapa="13" onchange="atualizar()"></td><td><span class="status-pendente" id="status-13">Pendente</span></td></tr>
+                </tbody>
+            </table>
+
+            <!-- FASE 3 -->
+            <h2 class="section-title">🎨 FASE 3: ACABAMENTO</h2>
+            <table>
+                <thead><tr><th>Etapa</th><th>Início</th><th>Fim</th><th>Realizado</th><th>Status</th></tr></thead>
+                <tbody class="fase-3">
+                    <tr><td class="etapa">Pisos/Cerâmica</td><td class="data">17/08/26</td><td class="data">25/09/26</td><td><input type="date" class="input-realizado" data-etapa="14" onchange="atualizar()"></td><td><span class="status-pendente" id="status-14">Pendente</span></td></tr>
+                    <tr><td class="etapa">Louças/Metais</td><td class="data">26/09/26</td><td class="data">05/10/26</td><td><input type="date" class="input-realizado" data-etapa="15" onchange="atualizar()"></td><td><span class="status-pendente" id="status-15">Pendente</span></td></tr>
+                    <tr><td class="etapa">Esquadrias</td><td class="data">06/10/26</td><td class="data">15/10/26</td><td><input type="date" class="input-realizado" data-etapa="16" onchange="atualizar()"></td><td><span class="status-pendente" id="status-16">Pendente</span></td></tr>
+                    <tr><td class="etapa">Bancadas</td><td class="data">16/10/26</td><td class="data">25/10/26</td><td><input type="date" class="input-realizado" data-etapa="17" onchange="atualizar()"></td><td><span class="status-pendente" id="status-17">Pendente</span></td></tr>
+                    <tr><td class="etapa">Pintura</td><td class="data">26/10/26</td><td class="data">09/12/26</td><td><input type="date" class="input-realizado" data-etapa="18" onchange="atualizar()"></td><td><span class="status-pendente" id="status-18">Pendente</span></td></tr>
+                </tbody>
+            </table>
+
+            <!-- FASE 4 -->
+            <h2 class="section-title">✅ FASE 4: FINALIZAÇÃO</h2>
+            <table>
+                <thead><tr><th>Etapa</th><th>Início</th><th>Fim</th><th>Realizado</th><th>Status</th></tr></thead>
+                <tbody class="fase-4">
+                    <tr><td class="etapa">Limpeza Final</td><td class="data">10/12/26</td><td class="data">14/12/26</td><td><input type="date" class="input-realizado" data-etapa="19" onchange="atualizar()"></td><td><span class="status-pendente" id="status-19">Pendente</span></td></tr>
+                    <tr><td class="etapa">Vistoria</td><td class="data">15/12/26</td><td class="data">15/12/26</td><td><input type="date" class="input-realizado" data-etapa="20" onchange="atualizar()"></td><td><span class="status-pendente" id="status-20">Pendente</span></td></tr>
+                    <tr><td class="etapa">Entrega Final</td><td class="data">16/12/26</td><td class="data">16/12/26</td><td><input type="date" class="input-realizado" data-etapa="21" onchange="atualizar()"></td><td><span class="status-pendente" id="status-21">Pendente</span></td></tr>
+                </tbody>
+            </table>
+
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+            
+            <div class="resumo">
+                <div class="resumo-card"><h4>Conclusão</h4><p>16/12/2026</p></div>
+                <div class="resumo-card"><h4>Avanço Final</h4><p id="final-percent">0%</p></div>
+            </div>
+
+            <footer>
+                <p><strong>META GESTÃO DE OBRAS</strong> | CNPJ 49.301.029/0001-00</p>
+                <p style="font-size:0.8em">Atualizado em 27/12/2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const etapas = [
+            {p: 0.56}, {p: 2.79}, {p: 1.40}, {p: 8.38}, {p: 2.79}, {p: 8.38}, 
+            {p: 2.79}, {p: 2.79}, {p: 4.19}, {p: 5.59}, {p: 5.59}, {p: 11.17}, 
+            {p: 4.19}, {p: 5.59}, {p: 11.17}, {p: 2.79}, {p: 2.79}, {p: 2.79}, 
+            {p: 12.57}, {p: 1.40}, {p: 0.28}, {p: 0.28}
+        ];
+
+        function atualizar() {
+            let total = 0;
+            document.querySelectorAll('.input-realizado').forEach((input, i) => {
+                const status = document.getElementById(`status-${i}`);
+                if (input.value) {
+                    total += etapas[i].p;
+                    status.textContent = 'Concluído';
+                    status.className = 'status-concluido';
+                } else {
+                    status.textContent = 'Pendente';
+                    status.className = 'status-pendente';
+                }
+            });
+            
+            let final = Math.min(total, 100).toFixed(2);
+            document.getElementById('percentual-atual').textContent = final + '%';
+            document.getElementById('final-percent').textContent = final + '%';
+            document.querySelector('.progress-fill').style.width = final + '%';
+            
+            localStorage.setItem('cronogramaMeta', JSON.stringify({
+                data: Array.from(document.querySelectorAll('.input-realizado')).map(i => i.value),
+                timestamp: new Date().toISOString()
+            }));
+        }
+
+        window.onload = () => {
+            const salvo = JSON.parse(localStorage.getItem('cronogramaMeta'));
+            if (salvo && salvo.data) {
+                document.querySelectorAll('.input-realizado').forEach((input, i) => {
+                    input.value = salvo.data[i] || '';
+                });
+                atualizar();
+            }
+        };
+    </script>
+</body>
+</html>
